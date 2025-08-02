@@ -1,28 +1,25 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { SafeAreaView } from "react-native"
+import { HelloWorldScreen } from "./src/presentation/screens/HelloWorldScreen"
+import { CounterScreen } from "./src/presentation/screens/CounterScreen"
+import { PaperProvider } from "react-native-paper"
+import { CounterM3Screen } from "./src/presentation/screens/CounterM3Screen"
+import FontAwesome6 from '@react-native-vector-icons/fontawesome6';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+const iconRender = (props: any) => (
+  <FontAwesome6
+    {...props}
+    iconStyle="solid"
+  />
+);
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+export const App = () => {
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
-    </View>
-  );
+    <PaperProvider settings={{icon: iconRender}}>
+      <SafeAreaView style={{ flex: 1 }}>
+        {/*<HelloWorldScreen name="John Marcos Davis"/>*/}
+        {/* <CounterScreen /> */}
+        <CounterM3Screen />
+      </SafeAreaView>
+    </PaperProvider>
+  )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
